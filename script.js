@@ -10,6 +10,7 @@ async function init() {
   try {
     const data = await loadSkillsData()
     allSkills = data.skills
+    allSkills.sort((a, b) => a.name.localeCompare(b.name))
     filteredSkills = [...allSkills]
 
     updateProfile(data.profile)
