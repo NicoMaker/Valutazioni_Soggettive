@@ -4,69 +4,126 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio Competenze Tecniche</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <!-- Animated background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
     <header class="header">
         <div class="container">
             <div class="header-content">
-                <h1 class="header-title" id="profileName">Portfolio Competenze</h1>
+                <div class="header-badge">✨ Portfolio 2025</div>
+                <h1 class="header-title" id="profileName">
+                    <span class="title-word">Portfolio</span>
+                    <span class="title-word">Competenze</span>
+                </h1>
                 <p class="header-subtitle" id="profileSubtitle">Sviluppatore Front End</p>
+                <p class="header-description" id="profileDescription">
+                    Panoramica completa delle mie competenze tecniche e soft skills acquisite durante il percorso formativo
+                </p>
             </div>
         </div>
     </header>
 
     <main class="main">
         <div class="container">
-            <section class="intro">
-                <p class="intro-text" id="profileDescription">
-                    Panoramica completa delle mie competenze tecniche e soft skills acquisite durante il percorso formativo
-                </p>
-            </section>
-
-            <section class="controls">
-                <div class="search-box">
-                    <input 
-                        type="text" 
-                        id="searchInput" 
-                        class="search-input" 
-                        placeholder="Cerca competenze..."
-                        aria-label="Cerca competenze"
-                    >
-                </div>
-                
-                <div class="filters">
-                    <button class="filter-btn active" data-filter="all">Tutte</button>
-                    <button class="filter-btn" data-filter="1">Anno 1</button>
-                    <button class="filter-btn" data-filter="2">Anno 2</button>
-                    <button class="filter-btn" data-category="Sviluppo">Sviluppo</button>
-                    <button class="filter-btn" data-category="Design">Design</button>
-                    <button class="filter-btn" data-category="Sistemi">Sistemi</button>
-                    <button class="filter-btn" data-category="Soft Skills">Soft Skills</button>
-                </div>
-            </section>
-
-            <section class="stats">
+            <!-- Stats Section -->
+            <section class="stats" id="statsSection">
                 <div class="stat-card">
+                    <div class="stat-icon">📊</div>
                     <div class="stat-number" id="totalSkills">0</div>
                     <div class="stat-label">Competenze Totali</div>
                 </div>
                 <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
                     <div class="stat-number" id="avgLevel">0%</div>
                     <div class="stat-label">Livello Medio</div>
                 </div>
                 <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
                     <div class="stat-number" id="expertSkills">0</div>
                     <div class="stat-label">Competenze Avanzate</div>
                 </div>
             </section>
 
+            <!-- Controls Section -->
+            <section class="controls">
+                <div class="search-wrapper">
+                    <div class="search-icon">🔍</div>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Cerca competenze, categorie, descrizioni..."
+                        aria-label="Cerca competenze"
+                    >
+                    <div class="search-clear" id="searchClear" style="display: none;">✕</div>
+                </div>
+                
+                <div class="filters-section">
+                    <div class="filter-group">
+                        <div class="filter-group-label">Anno</div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-filter="all">
+                                <span class="filter-icon">📚</span>
+                                Tutte
+                            </button>
+                            <button class="filter-btn" data-filter="1">
+                                <span class="filter-icon">1️⃣</span>
+                                Anno 1
+                            </button>
+                            <button class="filter-btn" data-filter="2">
+                                <span class="filter-icon">2️⃣</span>
+                                Anno 2
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <div class="filter-group-label">Categoria</div>
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" data-category="all">
+                                <span class="filter-icon">📂</span>
+                                Tutte
+                            </button>
+                            <button class="filter-btn" data-category="Sviluppo">
+                                <span class="filter-icon">💻</span>
+                                Sviluppo
+                            </button>
+                            <button class="filter-btn" data-category="Design">
+                                <span class="filter-icon">🎨</span>
+                                Design
+                            </button>
+                            <button class="filter-btn" data-category="Sistemi">
+                                <span class="filter-icon">⚙️</span>
+                                Sistemi
+                            </button>
+                            <button class="filter-btn" data-category="Soft Skills">
+                                <span class="filter-icon">🤝</span>
+                                Soft Skills
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills Section -->
             <section class="skills-section">
                 <div id="skillsContainer" class="skills-grid">
                     <!-- Skills will be dynamically inserted here -->
                 </div>
                 <div id="noResults" class="no-results" style="display: none;">
-                    <p>Nessuna competenza trovata con i filtri selezionati.</p>
+                    <div class="no-results-icon">🔍</div>
+                    <h3>Nessun risultato trovato</h3>
+                    <p>Prova a modificare i filtri o la ricerca</p>
                 </div>
             </section>
         </div>
@@ -74,7 +131,13 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; 2025 Portfolio Competenze..</p>
+            <div class="footer-content">
+                <p class="footer-text">
+                    <span class="footer-icon">✨</span>
+                    Realizzato con passione
+                    <span class="footer-year">© 2025</span>
+                </p>
+            </div>
         </div>
     </footer>
 

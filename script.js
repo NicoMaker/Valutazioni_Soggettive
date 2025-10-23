@@ -1,8 +1,9 @@
+
 // Global state
 let allSkills = []
 let filteredSkills = []
 let currentYearFilter = "all"
-let currentCategoryFilter = null
+let currentCategoryFilters = new Set()
 
 // Initialize the application
 async function init() {
@@ -15,6 +16,7 @@ async function init() {
     updateStats()
     renderSkills()
     setupEventListeners()
+    setupIntersectionObserver()
   } catch (error) {
     console.error("Error initializing app:", error)
     showError("Errore nel caricamento dei dati. Riprova più tardi.")
@@ -37,12 +39,15 @@ async function loadSkillsData() {
 
 // Update profile information
 function updateProfile(profile) {
-  document.getElementById("profileName").textContent = profile.name
+  document.getElementById("profileName").innerHTML = `
+    <span class="title-word">${profile.name.split(" ")[0]}</span>
+    <span class="title-word">${profile.name.split(" ")[1] || ""}</span>
+  `
   document.getElementById("profileSubtitle").textContent = profile.subtitle
   document.getElementById("profileDescription").textContent = profile.description
 }
 
-// Update statistics
+// Update statistics with smooth animation
 function updateStats() {
   const totalSkills = filteredSkills.length
   const avgLevel =
@@ -54,22 +59,32 @@ function updateStats() {
   animateNumber("expertSkills", expertSkills)
 }
 
-// Animate number counting
+// Animate number counting with easing
 function animateNumber(elementId, targetValue, suffix = "") {
   const element = document.getElementById(elementId)
-  const duration = 1000
-  const steps = 30
+  const duration = 1500
+  const steps = 60
   const increment = targetValue / steps
   let current = 0
+  let frame = 0
 
   const timer = setInterval(() => {
-    current += increment
-    if (current >= targetValue) {
+    frame++
+    const progress = frame / steps
+    const easeProgress = easeOutCubic(progress)
+    current = targetValue * easeProgress
+
+    if (progress >= 1) {
       current = targetValue
       clearInterval(timer)
     }
     element.textContent = Math.round(current) + suffix
   }, duration / steps)
+}
+
+// Easing function for smooth animation
+function easeOutCubic(t) {
+  return 1 - Math.pow(1 - t, 3)
 }
 
 // Render skills cards
@@ -90,6 +105,19 @@ function renderSkills() {
     const card = createSkillCard(skill, index)
     container.appendChild(card)
   })
+
+  // Trigger animation after cards are added
+  requestAnimationFrame(() => {
+    const cards = container.querySelectorAll(".skill-card")
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        const progressFill = card.querySelector(".progress-fill")
+        if (progressFill) {
+          progressFill.style.width = progressFill.dataset.width
+        }
+      }, index * 50)
+    })
+  })
 }
 
 // Create a skill card element
@@ -98,55 +126,118 @@ function createSkillCard(skill, index) {
   card.className = "skill-card"
   card.style.animationDelay = `${index * 0.05}s`
 
-  const levelColor = getLevelColor(skill.level)
+  const categoryIcon = getCategoryIcon(skill.category)
+  const yearTooltip = `Competenza acquisita durante l'Anno ${skill.year}`
+  const categoryTooltip = getCategoryTooltip(skill.category)
 
   card.innerHTML = `
-        <div class="skill-header">
-            <div>
-                <h3 class="skill-title">${skill.name}</h3>
-            </div>
-            <div class="skill-level">${skill.level}%</div>
-        </div>
-        <div class="skill-meta">
-            <span class="skill-badge badge-year">Anno ${skill.year}</span>
-            <span class="skill-badge badge-category">${skill.category}</span>
-        </div>
-        <div class="skill-progress">
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: 0%; background: ${levelColor};" data-width="${skill.level}%"></div>
-            </div>
-        </div>
-        <p class="skill-description">${skill.description}</p>
-    `
-
-  // Animate progress bar after card is added to DOM
-  setTimeout(() => {
-    const progressFill = card.querySelector(".progress-fill")
-    progressFill.style.width = progressFill.dataset.width
-  }, 100)
+    <div class="skill-header">
+      <h3 class="skill-title">${skill.name}</h3>
+      <div class="skill-level">${skill.level}%</div>
+    </div>
+    <div class="skill-meta">
+      <span class="skill-badge badge-year" data-tooltip="${yearTooltip}">Anno ${skill.year}</span>
+      <span class="skill-badge badge-category" data-tooltip="${categoryTooltip}">${categoryIcon} ${skill.category}</span>
+    </div>
+    <div class="skill-progress">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: 0%;" data-width="${skill.level}%"></div>
+      </div>
+    </div>
+    <p class="skill-description">${skill.description}</p>
+  `
 
   return card
 }
 
-// Get color based on skill level
-function getLevelColor(level) {
-  if (level >= 90) return "linear-gradient(90deg, #10b981 0%, #059669 100%)"
-  if (level >= 75) return "linear-gradient(90deg, #14b8a6 0%, #0d9488 100%)"
-  if (level >= 60) return "linear-gradient(90deg, #3b82f6 0%, #2563eb 100%)"
-  return "linear-gradient(90deg, #f59e0b 0%, #d97706 100%)"
+// Get category icon
+function getCategoryIcon(category) {
+  const icons = {
+    Sviluppo: "💻",
+    Design: "🎨",
+    Sistemi: "⚙️",
+    "Soft Skills": "🤝",
+  }
+  return icons[category] || "📌"
+}
+
+function getCategoryTooltip(category) {
+  const tooltips = {
+    Sviluppo: "Competenze di programmazione e sviluppo software",
+    Design: "Competenze di design e user experience",
+    Sistemi: "Competenze di sistemi operativi e infrastruttura",
+    "Soft Skills": "Competenze trasversali e relazionali",
+  }
+  return tooltips[category] || "Categoria competenza"
 }
 
 // Setup event listeners
 function setupEventListeners() {
   // Search input
   const searchInput = document.getElementById("searchInput")
-  searchInput.addEventListener("input", handleSearch)
+  const searchClear = document.getElementById("searchClear")
+
+  searchInput.addEventListener("input", (e) => {
+    handleSearch(e)
+    searchClear.style.display = e.target.value ? "flex" : "none"
+  })
+
+  searchClear.addEventListener("click", () => {
+    searchInput.value = ""
+    searchClear.style.display = "none"
+    handleSearch({ target: searchInput })
+  })
 
   // Filter buttons
   const filterButtons = document.querySelectorAll(".filter-btn")
   filterButtons.forEach((button) => {
     button.addEventListener("click", handleFilterClick)
   })
+
+  // Smooth scroll for stats
+  const statsSection = document.getElementById("statsSection")
+  if (statsSection) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            updateStats()
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.5 },
+    )
+
+    observer.observe(statsSection)
+  }
+}
+
+// Setup Intersection Observer for scroll animations
+function setupIntersectionObserver() {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1"
+          entry.target.style.transform = "translateY(0)"
+        }
+      })
+    },
+    {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px",
+    },
+  )
+
+  // Observe skill cards as they're added
+  const observeCards = () => {
+    const cards = document.querySelectorAll(".skill-card")
+    cards.forEach((card) => observer.observe(card))
+  }
+
+  // Initial observation
+  setTimeout(observeCards, 100)
 }
 
 // Handle search input
@@ -160,46 +251,62 @@ function handleSearch(event) {
       skill.category.toLowerCase().includes(searchTerm)
 
     const matchesYear = currentYearFilter === "all" || skill.year === Number.parseInt(currentYearFilter)
-    const matchesCategory = !currentCategoryFilter || skill.category === currentCategoryFilter
+    const matchesCategory = currentCategoryFilters.size === 0 || currentCategoryFilters.has(skill.category)
 
     return matchesSearch && matchesYear && matchesCategory
   })
 
-  updateStats() // Le statistiche si aggiornano con i risultati filtrati
+  updateStats()
   renderSkills()
 }
 
 // Handle filter button click
 function handleFilterClick(event) {
-  const button = event.target
+  const button = event.target.closest(".filter-btn")
+  if (!button) return
+
   const filter = button.dataset.filter
   const category = button.dataset.category
 
-  if (filter) { // Filtro per anno
-    // Se si clicca sullo stesso filtro anno, lo si disattiva (o si seleziona 'Tutte')
-    if (currentYearFilter === filter) {
+  if (filter) {
+    // Year filter
+    if (currentYearFilter === filter && filter !== "all") {
       currentYearFilter = "all"
+      document.querySelector('.filter-btn[data-filter="all"]').classList.add("active")
+      button.classList.remove("active")
     } else {
       currentYearFilter = filter
+      document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => btn.classList.remove("active"))
+      button.classList.add("active")
     }
-    // Aggiorna la classe 'active' per i bottoni dell'anno
-    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => btn.classList.remove('active'));
-    document.querySelector(`.filter-btn[data-filter="${currentYearFilter}"]`).classList.add('active');
-
   } else if (category) {
-    // Se si clicca sullo stesso filtro categoria, lo si disattiva
-    if (currentCategoryFilter === category) {
-      currentCategoryFilter = null
-      button.classList.remove('active');
+    const allCategoryBtn = document.querySelector('.filter-btn[data-category="all"]');
+    const specificCategoryBtns = document.querySelectorAll('.filter-btn[data-category]:not([data-category="all"])');
+
+    // Category filter
+    if (category === "all") {
+      currentCategoryFilters.clear()
+      specificCategoryBtns.forEach(btn => btn.classList.remove('active'))
+      allCategoryBtn.classList.add('active')
     } else {
-      // Disattiva il vecchio e attiva il nuovo
-      document.querySelectorAll('.filter-btn[data-category]').forEach(btn => btn.classList.remove('active'));
-      currentCategoryFilter = category
-      button.classList.add('active');
+      allCategoryBtn.classList.remove('active')
+      if (currentCategoryFilters.has(category)) {
+        currentCategoryFilters.delete(category)
+        button.classList.remove("active")
+      } else {
+        currentCategoryFilters.add(category)
+        button.classList.add("active")
+      }
+    }
+
+    // If all specific categories are selected, or none are, default to "all"
+    if (currentCategoryFilters.size === specificCategoryBtns.length || currentCategoryFilters.size === 0) {
+      currentCategoryFilters.clear();
+      specificCategoryBtns.forEach(btn => btn.classList.remove('active'));
+      allCategoryBtn.classList.add('active');
     }
   }
 
-  // Applica i filtri combinati
   applyFilters()
 }
 
@@ -215,7 +322,7 @@ function applyFilters() {
       skill.category.toLowerCase().includes(searchTerm)
 
     const matchesYear = currentYearFilter === "all" || skill.year === Number.parseInt(currentYearFilter)
-    const matchesCategory = !currentCategoryFilter || skill.category === currentCategoryFilter
+    const matchesCategory = currentCategoryFilters.size === 0 || currentCategoryFilters.has(skill.category)
 
     return matchesSearch && matchesYear && matchesCategory
   })
@@ -228,10 +335,12 @@ function applyFilters() {
 function showError(message) {
   const container = document.getElementById("skillsContainer")
   container.innerHTML = `
-        <div class="no-results">
-            <p>${message}</p>
-        </div>
-    `
+    <div class="no-results">
+      <div class="no-results-icon">⚠️</div>
+      <h3>Errore</h3>
+      <p>${message}</p>
+    </div>
+  `
 }
 
 // Initialize app when DOM is ready

@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Portfolio Competenze",
-    "subtitle": "Sviluppatore Full Stack & Web Designer",
+    "subtitle": "Sviluppatore Front-End",
     "description": "Panoramica completa delle mie competenze tecniche e soft skills acquisite durante il percorso formativo"
   },
   "skills": [
@@ -185,7 +185,7 @@
       "level": 80,
       "year": 2,
       "category": "Sviluppo",
-      "description": "Sviluppo di applicazioni mobili per iOS e Android da un'unica codebase utilizzando il framework Flutter e il linguaggio Dart."
+      "description": "Sviluppo di applicazioni WEB da un'unica codebase utilizzando il framework Flutter e il linguaggio Dart."
     },
     {
       "name": "Architetture Software",
