@@ -1,0 +1,219 @@
+{
+  "profile": {
+    "name": "Portfolio Competenze",
+    "subtitle": "Sviluppatore Full Stack & Web Designer",
+    "description": "Panoramica completa delle mie competenze tecniche e soft skills acquisite durante il percorso formativo"
+  },
+  "skills": [
+    {
+      "name": "Inglese Tecnico",
+      "level": 70,
+      "year": 1,
+      "category": "Soft Skills",
+      "description": "Comprensione e utilizzo della documentazione tecnica, articoli e risorse professionali in lingua inglese per lo sviluppo software e il design."
+    },
+    {
+      "name": "Soft Skills",
+      "level": 70,
+      "year": 1,
+      "category": "Soft Skills",
+      "description": "Capacità di lavorare in team, gestire le priorità e comunicare efficacemente. Attitudine al problem-solving e all'apprendimento continuo."
+    },
+    {
+      "name": "User Experience Design",
+      "level": 80,
+      "year": 1,
+      "category": "Design",
+      "description": "Progettazione di interfacce utente intuitive e accessibili, focalizzata sulla creazione di esperienze utente positive e funzionali."
+    },
+    {
+      "name": "Psicologia per il Design",
+      "level": 60,
+      "year": 1,
+      "category": "Design",
+      "description": "Conoscenza dei principi di psicologia cognitiva applicati al design per influenzare il comportamento dell'utente e migliorare l'usabilità."
+    },
+    {
+      "name": "Architettura dell'informazione",
+      "level": 60,
+      "year": 1,
+      "category": "Design",
+      "description": "Capacità di organizzare, strutturare e classificare i contenuti in modo logico e intuitivo per facilitare la navigazione e la ricerca."
+    },
+    {
+      "name": "Prototipazione",
+      "level": 70,
+      "year": 1,
+      "category": "Design",
+      "description": "Realizzazione di prototipi interattivi, da wireframe a bassa fedeltà a mockup ad alta fedeltà, per testare e validare le idee di design."
+    },
+    {
+      "name": "Accessibilità e Usabilità",
+      "level": 60,
+      "year": 1,
+      "category": "Design",
+      "description": "Applicazione delle linee guida WCAG per garantire che i prodotti digitali siano utilizzabili da persone con diverse abilità. Focus su test e best practice."
+    },
+    {
+      "name": "Copywriting e Presentazioni",
+      "level": 60,
+      "year": 1,
+      "category": "Soft Skills",
+      "description": "Creazione di testi chiari e persuasivi per interfacce e presentazioni. Capacità di comunicare idee complesse in modo semplice ed efficace."
+    },
+    {
+      "name": "Grafica Digitale",
+      "level": 60,
+      "year": 1,
+      "category": "Design",
+      "description": "Utilizzo di strumenti di grafica per la creazione di asset visivi, icone e layout, mantenendo coerenza stilistica e identità di brand."
+    },
+    {
+      "name": "Networking",
+      "level": 75,
+      "year": 1,
+      "category": "Sistemi",
+      "description": "Comprensione dei concetti fondamentali delle reti di computer, inclusi protocolli TCP/IP, DNS, HTTP e configurazione di base."
+    },
+    {
+      "name": "Containers",
+      "level": 70,
+      "year": 1,
+      "category": "Sistemi",
+      "description": "Utilizzo di Docker per creare, gestire e distribuire applicazioni in ambienti containerizzati, garantendo coerenza tra sviluppo e produzione."
+    },
+    {
+      "name": "Windows",
+      "level": 85,
+      "year": 1,
+      "category": "Sistemi",
+      "description": "Competenza avanzata nell'utilizzo e nella gestione del sistema operativo Windows, inclusa la configurazione di ambienti di sviluppo."
+    },
+    {
+      "name": "CyberSecurity",
+      "level": 60,
+      "year": 1,
+      "category": "Sistemi",
+      "description": "Conoscenza dei principi di base della sicurezza informatica, incluse le pratiche per la scrittura di codice sicuro e la protezione da vulnerabilità comuni."
+    },
+    {
+      "name": "Linux",
+      "level": 75,
+      "year": 1,
+      "category": "Sistemi",
+      "description": "Buona familiarità con i sistemi operativi basati su Linux, utilizzo della riga di comando e gestione di base del sistema per lo sviluppo."
+    },
+    {
+      "name": "Linguaggi WEB",
+      "level": 100,
+      "year": 1,
+      "category": "Sviluppo",
+      "description": "Padronanza completa di HTML5, CSS3 e JavaScript (ES6+) per la creazione di interfacce web moderne, semantiche e responsive."
+    },
+    {
+      "name": "Sviluppo Web Server Side",
+      "level": 100,
+      "year": 1,
+      "category": "Sviluppo",
+      "description": "Sviluppo di API RESTful robuste e performanti con Node.js ed Express. Gestione di database (SQLite3) e autenticazione (bcrypt)."
+    },
+    {
+      "name": "Sviluppo distribuito (GIT)",
+      "level": 100,
+      "year": 1,
+      "category": "Sviluppo",
+      "description": "Utilizzo esperto di Git e piattaforme come GitHub per il controllo di versione, la collaborazione in team e la gestione di branch e merge."
+    },
+    {
+      "name": "Fondamenti di Programmazione",
+      "level": 100,
+      "year": 1,
+      "category": "Sviluppo",
+      "description": "Solida comprensione dei paradigmi di programmazione, algoritmi e strutture dati. Capacità di scrivere codice pulito, efficiente e manutenibile."
+    },
+    {
+      "name": "Javascript",
+      "level": 100,
+      "year": 1,
+      "category": "Sviluppo",
+      "description": "Conoscenza approfondita di JavaScript, inclusi concetti avanzati come programmazione asincrona (Promise, async/await), prototipi e scope."
+    },
+    {
+      "name": "Web Content Manager",
+      "level": 60,
+      "year": 1,
+      "category": "Sviluppo",
+      "description": "Familiarità con sistemi di gestione dei contenuti (CMS) come WordPress per la creazione e la gestione di siti web dinamici."
+    },
+    {
+      "name": "Project Work",
+      "level": 75,
+      "year": 1,
+      "category": "Soft Skills",
+      "description": "Esperienza pratica nella realizzazione di progetti complessi in team, dalla pianificazione all'implementazione, rispettando scadenze e obiettivi."
+    },
+    {
+      "name": "Inglese Tecnico",
+      "level": 70,
+      "year": 2,
+      "category": "Soft Skills",
+      "description": "Comprensione e utilizzo della documentazione tecnica, articoli e risorse professionali in lingua inglese per lo sviluppo software e il design."
+    },
+    {
+      "name": "Budgeting ICT",
+      "level": 80,
+      "year": 2,
+      "category": "Soft Skills",
+      "description": "Capacità di analizzare i requisiti di un progetto ICT e redigere preventivi di costo, valutando risorse, tempi e tecnologie necessarie."
+    },
+    {
+      "name": "Sostenibilità",
+      "level": 70,
+      "year": 2,
+      "category": "Soft Skills",
+      "description": "Conoscenza dei principi di sostenibilità ambientale, sociale ed economica applicati al settore ICT, per uno sviluppo tecnologico responsabile."
+    },
+    {
+      "name": "Web Deployment",
+      "level": 85,
+      "year": 2,
+      "category": "Sistemi",
+      "description": "Competenza nel deployment di applicazioni web su server, inclusa la configurazione di ambienti di produzione e l'utilizzo di piattaforme come Raspberry Pi."
+    },
+    {
+      "name": "Cross-Platform Development",
+      "level": 80,
+      "year": 2,
+      "category": "Sviluppo",
+      "description": "Sviluppo di applicazioni mobili per iOS e Android da un'unica codebase utilizzando il framework Flutter e il linguaggio Dart."
+    },
+    {
+      "name": "Architetture Software",
+      "level": 75,
+      "year": 2,
+      "category": "Sviluppo",
+      "description": "Comprensione dei principali pattern architetturali (es. MVC, Microservizi, Monolitica) per progettare sistemi software scalabili e manutenibili."
+    },
+    {
+      "name": "Database",
+      "level": 90,
+      "year": 2,
+      "category": "Sviluppo",
+      "description": "Progettazione e interrogazione di database relazionali (SQL) e non relazionali (NoSQL). Competenza nell'uso di join e nella modellazione dei dati."
+    },
+    {
+      "name": "Single Page Application",
+      "level": 85,
+      "year": 2,
+      "category": "Sviluppo",
+      "description": "Sviluppo di applicazioni web moderne e interattive (SPA) utilizzando il framework React.js, con gestione dello stato e del routing."
+    },
+    {
+      "name": "Marketing Digitale",
+      "level": 60,
+      "year": 2,
+      "category": "Soft Skills",
+      "description": "Conoscenza dei concetti fondamentali del marketing digitale, inclusi SEO, SEM e social media marketing, per aumentare la visibilità online."
+    }
+  ]
+}

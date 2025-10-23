@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Competenze Tecniche</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="header-title" id="profileName">Portfolio Competenze</h1>
+                <p class="header-subtitle" id="profileSubtitle">Sviluppatore Front End</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="intro">
+                <p class="intro-text" id="profileDescription">
+                    Panoramica completa delle mie competenze tecniche e soft skills acquisite durante il percorso formativo
+                </p>
+            </section>
+
+            <section class="controls">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Cerca competenze..."
+                        aria-label="Cerca competenze"
+                    >
+                </div>
+                
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Tutte</button>
+                    <button class="filter-btn" data-filter="1">Anno 1</button>
+                    <button class="filter-btn" data-filter="2">Anno 2</button>
+                    <button class="filter-btn" data-category="Sviluppo">Sviluppo</button>
+                    <button class="filter-btn" data-category="Design">Design</button>
+                    <button class="filter-btn" data-category="Sistemi">Sistemi</button>
+                    <button class="filter-btn" data-category="Soft Skills">Soft Skills</button>
+                </div>
+            </section>
+
+            <section class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSkills">0</div>
+                    <div class="stat-label">Competenze Totali</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgLevel">0%</div>
+                    <div class="stat-label">Livello Medio</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="expertSkills">0</div>
+                    <div class="stat-label">Competenze Avanzate</div>
+                </div>
+            </section>
+
+            <section class="skills-section">
+                <div id="skillsContainer" class="skills-grid">
+                    <!-- Skills will be dynamically inserted here -->
+                </div>
+                <div id="noResults" class="no-results" style="display: none;">
+                    <p>Nessuna competenza trovata con i filtri selezionati.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Portfolio Competenze..</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
